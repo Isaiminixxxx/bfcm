@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting...</title>
+  <script>
+    window.onload = function() {
+      // Your list of redirect URLs
+      const urls = [
+        "https://t.co/YDBEcVV5OA",
+        "https://t.co/GzTVELclk7",
+        "https://t.co/jXkVfod7gO",
+        "https://t.co/EPTdxSDx9N",
+        "https://t.co/7tA2pZ8HOo",
+        "https://t.co/0VH1yhbIoq"
+      ];
+
+      // Choose a random URL
+      const randomUrl = urls[Math.floor(Math.random() * urls.length)];
+
+      // Redirect instantly
+      window.location.href = randomUrl;
+    };
+  </script>
+</head>
+<body>
+  <p>Redirecting... If not redirected, <a id="redirectLink" href="#">click here</a>.</p>
+  <script>
+    // Update fallback link in case JS doesn't auto-redirect
+    const urls = [
+      "https://t.co/YDBEcVV5OA",
+      "https://t.co/GzTVELclk7",
+      "https://t.co/jXkVfod7gO",
+      "https://t.co/EPTdxSDx9N",
+      "https://t.co/7tA2pZ8HOo",
+      "https://t.co/0VH1yhbIoq"
+    ];
+    document.getElementById("redirectLink").href = urls[Math.floor(Math.random() * urls.length)];
+  </script>
+</body>
+</html>
