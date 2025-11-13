@@ -1,42 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Redirecting...</title>
-  <script>
-    window.onload = function() {
-      // Your list of redirect URLs
-      const urls = [
-        "https://t.co/YDBEcVV5OA",
-        "https://t.co/GzTVELclk7",
-        "https://t.co/jXkVfod7gO",
-        "https://t.co/EPTdxSDx9N",
-        "https://t.co/7tA2pZ8HOo",
-        "https://t.co/0VH1yhbIoq"
-      ];
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Redirecting…</title>
 
-      // Choose a random URL
-      const randomUrl = urls[Math.floor(Math.random() * urls.length)];
-
-      // Redirect instantly
-      window.location.href = randomUrl;
-    };
-  </script>
+  <!-- Non-JS fallback: change the URL after "url=" if you want a different fallback -->
+  <meta http-equiv="refresh" content="0;url=https://wordpressdev.online/wp-speed-plugin/" />
+  <style>
+    /* Minimal visible page for users with JS disabled */
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;}
+    .wrap{display:flex;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center}
+    a{color:inherit;text-decoration:underline}
+  </style>
 </head>
 <body>
-  <p>Redirecting... If not redirected, <a id="redirectLink" href="#">click here</a>.</p>
+  <div class="wrap">
+    <div>
+      <p>Redirecting… If you are not redirected, <a id="fallbackLink" href="https://wordpressdev.online/wp-speed-plugin/">click here</a>.</p>
+    </div>
+  </div>
+
   <script>
-    // Update fallback link in case JS doesn't auto-redirect
-    const urls = [
-      "https://t.co/YDBEcVV5OA",
-      "https://t.co/GzTVELclk7",
-      "https://t.co/jXkVfod7gO",
-      "https://t.co/EPTdxSDx9N",
-      "https://t.co/7tA2pZ8HOo",
-      "https://t.co/0VH1yhbIoq"
-    ];
-    document.getElementById("redirectLink").href = urls[Math.floor(Math.random() * urls.length)];
+    (function () {
+      // === CONFIG: list of target URLs ===
+      const targets = [
+        "https://wordpressdev.online/wp-speed-plugin/",
+        "https://wordpressdev.online/how-to-speed-up-your-wordpress-site/",
+        "https://wordpressdev.online/the-best-free-ai-website-builders-for-wordpress-a-detailed-guide/",
+        "https://wordpressdev.online/wordpress-backup-plugins/",
+        "https://wordpressdev.online/10-plugins-for-wp/"
+      ];
+
+      // ===== Option A (default): random redirect =====
+      const randomTarget = targets[Math.floor(Math.random() * targets.length)];
+
+      // Do the redirect immediately and replace history so "back" doesn't return here
+      window.location.replace(randomTarget);
+
+      // ===== Option B: round-robin redirect (uncomment to use) =====
+      /*
+      try {
+        const key = 'myRedirectIndex_v1';
+        let idx = parseInt(localStorage.getItem(key), 10);
+        if (!Number.isFinite(idx)) idx = 0;
+        const target = targets[idx % targets.length];
+        // increment for next visitor
+        localStorage.setItem(key, (idx + 1).toString());
+        window.location.replace(target);
+      } catch (e) {
+        // fallback to random if localStorage is unavailable
+        window.location.replace(targets[Math.floor(Math.random() * targets.length)]);
+      }
+      */
+
+      // Note: JS will run before the meta-refresh timeout; meta-refresh remains as a no-JS fallback.
+    })();
   </script>
 </body>
 </html>
